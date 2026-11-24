@@ -390,6 +390,19 @@ This section lists the converters provided in the project.
 <td>&#x1f7e1; NEXT</td>
 </tr>
 <tr>
+<td rowspan="2">Duration</td>
+<td>STRING</td>
+<td>DurationStringConverter</td>
+<td>&#x2705; Read<br />&#x2705; Write</td>
+<td>&#x1f7e1; NEXT</td>
+</tr>
+<tr>
+<td>NUMBER</td>
+<td>DurationNumberConverter</td>
+<td>&#x2705; Read<br />&#x2705; Write</td>
+<td>&#x1f7e1; NEXT</td>
+</tr>
+<tr>
 <td>byte[]</td>
 <td>IMAGE <small>(Drawing)</small></td>
 <td>ByteArrayImageConverter</td>

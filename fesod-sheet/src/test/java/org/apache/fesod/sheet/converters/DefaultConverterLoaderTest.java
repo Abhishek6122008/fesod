@@ -21,12 +21,15 @@ package org.apache.fesod.sheet.converters;
 
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalTime;
 import java.time.MonthDay;
 import java.util.Map;
 import java.util.UUID;
 import org.apache.fesod.sheet.converters.ConverterKeyBuild.ConverterKey;
+import org.apache.fesod.sheet.converters.duration.DurationNumberConverter;
+import org.apache.fesod.sheet.converters.duration.DurationStringConverter;
 import org.apache.fesod.sheet.converters.instant.InstantStringConverter;
 import org.apache.fesod.sheet.converters.localtime.LocalTimeDateConverter;
 import org.apache.fesod.sheet.converters.localtime.LocalTimeNumberConverter;
@@ -79,6 +82,24 @@ public class DefaultConverterLoaderTest {
         Assertions.assertInstanceOf(
                 LocalTimeStringConverter.class,
                 writeConverter.get(ConverterKeyBuild.buildKey(LocalTime.class, CellDataTypeEnum.STRING)));
+    }
+
+    @Test
+    void loadConvertersRegistersDurationFamily() {
+        Map<ConverterKey, Converter<?>> allConverter = DefaultConverterLoader.loadAllConverter();
+        Assertions.assertInstanceOf(
+                DurationNumberConverter.class,
+                allConverter.get(ConverterKeyBuild.buildKey(Duration.class, CellDataTypeEnum.NUMBER)));
+        Assertions.assertInstanceOf(
+                DurationStringConverter.class,
+                allConverter.get(ConverterKeyBuild.buildKey(Duration.class, CellDataTypeEnum.STRING)));
+
+        Map<ConverterKey, Converter<?>> writeConverter = DefaultConverterLoader.loadDefaultWriteConverter();
+        Assertions.assertInstanceOf(
+                DurationStringConverter.class, writeConverter.get(ConverterKeyBuild.buildKey(Duration.class)));
+        Assertions.assertInstanceOf(
+                DurationStringConverter.class,
+                writeConverter.get(ConverterKeyBuild.buildKey(Duration.class, CellDataTypeEnum.STRING)));
     }
 
     @Test

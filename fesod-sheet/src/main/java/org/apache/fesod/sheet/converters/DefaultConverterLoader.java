@@ -51,6 +51,8 @@ import org.apache.fesod.sheet.converters.date.DateStringConverter;
 import org.apache.fesod.sheet.converters.doubleconverter.DoubleBooleanConverter;
 import org.apache.fesod.sheet.converters.doubleconverter.DoubleNumberConverter;
 import org.apache.fesod.sheet.converters.doubleconverter.DoubleStringConverter;
+import org.apache.fesod.sheet.converters.duration.DurationNumberConverter;
+import org.apache.fesod.sheet.converters.duration.DurationStringConverter;
 import org.apache.fesod.sheet.converters.file.FileImageConverter;
 import org.apache.fesod.sheet.converters.floatconverter.FloatBooleanConverter;
 import org.apache.fesod.sheet.converters.floatconverter.FloatNumberConverter;
@@ -148,6 +150,9 @@ public class DefaultConverterLoader {
 
         putAllConverter(new InstantStringConverter());
 
+        putAllConverter(new DurationNumberConverter());
+        putAllConverter(new DurationStringConverter());
+
         putAllConverter(new DoubleBooleanConverter());
         putAllConverter(new DoubleNumberConverter());
         putAllConverter(new DoubleStringConverter());
@@ -191,6 +196,7 @@ public class DefaultConverterLoader {
         putWriteConverter(new LocalDateDateConverter());
         putWriteConverter(new LocalTimeDateConverter());
         putWriteConverter(new InstantStringConverter());
+        putWriteConverter(new DurationStringConverter());
         putWriteConverter(new MonthDayStringConverter());
         putWriteConverter(new SqlTimeDateConverter());
         putWriteConverter(new TimestampDateConverter());
@@ -220,6 +226,7 @@ public class DefaultConverterLoader {
         putWriteStringConverter(new LocalDateTimeStringConverter());
         putWriteStringConverter(new LocalTimeStringConverter());
         putWriteStringConverter(new InstantStringConverter());
+        putWriteStringConverter(new DurationStringConverter());
         putWriteStringConverter(new MonthDayStringConverter());
         putWriteStringConverter(new SqlTimeStringConverter());
         putWriteStringConverter(new TimestampStringConverter());
